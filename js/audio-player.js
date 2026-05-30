@@ -199,7 +199,7 @@ async function prepareAudio() {
 async function play() {
   try {
     if (!hasConfirmed) {
-      interstitial.showModal();
+      openInterstitial();
       return;
     }
 
@@ -335,13 +335,18 @@ window.addEventListener('pagehide', savePosition);
 
 // ── Interstitial & triggers ────────────────────────────────
 
+function openInterstitial() {
+  interstitial.showModal();
+  document.getElementById('interstitial-title')?.focus({ preventScroll: true });
+}
+
 document.querySelectorAll('[data-play-trigger]').forEach((btn) => {
   btn.addEventListener('click', () => {
     if (hasConfirmed && !audio.paused) return;
     if (hasConfirmed) {
       play();
     } else {
-      interstitial.showModal();
+      openInterstitial();
     }
   });
 });

@@ -24,11 +24,23 @@
 
 *, *::before, *::after {
   box-sizing: border-box;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+strong, b {
+  font-weight: 400;
 }
 
 html {
-  font-size: 24px;
+  font-size: 18px;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 600px) {
+  html {
+    font-size: 24px;
+  }
 }
 
 body {
@@ -165,6 +177,19 @@ body.player-visible {
   width: 100%;
 }
 
+.liner-notes .track-list li::marker {
+  font-weight: 400;
+  -webkit-text-stroke: var(--text-stroke) currentColor;
+}
+
+.liner-notes .track-list .track-name {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 0.35em;
+  -webkit-text-stroke: var(--text-stroke) currentColor;
+}
+
 .liner-notes .track-list > li {
   margin-bottom: 2.5rem;
 }
@@ -184,15 +209,6 @@ body.player-visible {
 
 .liner-notes .track-list ol li {
   margin-bottom: 0.35em;
-}
-
-.liner-notes .track-list > li > strong {
-  display: block;
-  font-size: 36px;
-  font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 0.35em;
-  -webkit-text-stroke: var(--text-stroke-heading) currentColor;
 }
 
 .liner-notes em {
@@ -218,7 +234,6 @@ body.player-visible {
 
 .closing p {
   margin: 0;
-  font-weight: 700;
 }
 
 .closing p + p {
@@ -295,13 +310,13 @@ body.player-visible {
 
 /* ── Interstitial dialog ────────────────────────────────── */
 .interstitial {
-  margin: auto;
+  margin: auto 4px;
   padding: 0;
   border: 3px solid var(--birdtasia-cyan);
   border-radius: 12px;
   background: var(--bg);
   color: var(--text);
-  max-width: 26rem;
+  max-width: min(26rem, calc(100% - 8px));
   box-shadow: 0 16px 48px rgba(67, 88, 24, 0.25);
 }
 
@@ -351,16 +366,21 @@ body.player-visible {
   font-style: italic;
   cursor: pointer;
   transition: opacity 0.2s var(--ease);
+  -webkit-text-stroke: 0;
+  paint-order: initial;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
 }
 
 .btn--ghost {
-  background: transparent;
-  border-color: var(--text);
-  color: var(--text);
+  background: var(--birdtasia-cyan);
+  border-color: var(--birdtasia-lime);
+  color: var(--birdtasia-orange);
 }
 
 .btn--ghost:hover {
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 .btn--primary {
@@ -373,9 +393,17 @@ body.player-visible {
   opacity: 0.92;
 }
 
+.btn:focus {
+  outline: none;
+}
+
 .btn:focus-visible {
   outline: 2px solid var(--birdtasia-olive);
   outline-offset: 2px;
+}
+
+.interstitial__title:focus {
+  outline: none;
 }
 
 /* ── Player bar ─────────────────────────────────────────── */
